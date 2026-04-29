@@ -1,0 +1,31 @@
+[project]
+name = "forja-console"
+version = "0.1.0"
+description = "Master console TUI para proyectos forja"
+requires-python = ">=3.10"
+authors = [{ name = "Juan David Lopez Leon" }]
+readme = "README.md"
+license = { text = "MIT" }
+dependencies = [
+    "forja>=1.0.1",
+    "textual>=0.70.0",
+    "psycopg[binary]>=3.2.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+forja-console = "forja_console.app:main"
+
+[project.entry-points."forja.plugins"]
+console = "forja_console.plugin:register"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/forja_console"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
